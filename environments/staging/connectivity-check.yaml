@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cyberpro-gitops-check
+  namespace: cyberpro-staging
+data:
+  purpose: "Verify the Git-to-Argo CD staging path"
