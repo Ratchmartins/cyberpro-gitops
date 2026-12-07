@@ -40,7 +40,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: portal
-          image: harbor.ctf.africa/pilot/lab-portal@sha256:1e570dd1a299d1e399b84bca5852eb0478d739cdc815b46a6ba67574c5a52609
+          image: harbor.ctf.africa/pilot/lab-portal@sha256:af9a76fd0093c23b1e40f81ee2661257263a5538a59ed01f7d1eb7d1ab8f54e7
           ports:
             - name: http
               containerPort: 8080
