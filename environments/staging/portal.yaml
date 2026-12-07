@@ -40,7 +40,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: portal
-          image: harbor.ctf.africa/pilot/lab-portal@sha256:512004f766599c48aaf3dade3befa937c8953920a8b004266dc7b9e4f744b171
+          image: harbor.ctf.africa/pilot/lab-portal@sha256:1bedbfd9745671f5185d307fe046feaa7de334b55c4a3b39bb781f407995f876
           ports:
             - name: http
               containerPort: 8080
@@ -48,6 +48,11 @@ spec:
             - secretRef:
                 name: portal-app
           env:
+            - name: PORTAL_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: lab-portal-postgresql
+                  key: PORTAL_DATABASE_URL
             - name: PORTAL_DB
               value: /data/portal.sqlite3
             - name: PORTAL_SECURE_COOKIE
