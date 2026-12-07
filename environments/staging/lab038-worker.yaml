@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lab038-worker
+  namespace: cyberpro-staging
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: lab038-worker
+  template:
+    metadata:
+      labels:
+        app: lab038-worker
+    spec:
+      serviceAccountName: lab038-worker
+      automountServiceAccountToken: true
+      imagePullSecrets:
+        - name: harbor-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: worker
+          image: harbor.ctf.africa/pilot/lab-portal@sha256:1e570dd1a299d1e399b84bca5852eb0478d739cdc815b46a6ba67574c5a52609
+          command: ["python", "-m", "lab038_worker"]
+          env:
+            - name: PORTAL_LAB038_STUDENT_IDS
+              value: "2,3"
+            - name: PORTAL_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: lab-portal-postgresql
+                  key: PORTAL_DATABASE_URL
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 192Mi
