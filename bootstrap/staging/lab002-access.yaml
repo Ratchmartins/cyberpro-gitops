@@ -1,0 +1,85 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: lab002-worker
+  namespace: cyberpro-staging
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab002-staging-student-2
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-all
+  namespace: lab002-staging-student-2
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: lab002-worker
+  namespace: lab002-staging-student-2
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "create", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: lab002-worker
+  namespace: lab002-staging-student-2
+subjects:
+  - kind: ServiceAccount
+    name: lab002-worker
+    namespace: cyberpro-staging
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: lab002-worker
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab002-staging-student-3
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-all
+  namespace: lab002-staging-student-3
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: lab002-worker
+  namespace: lab002-staging-student-3
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "create", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: lab002-worker
+  namespace: lab002-staging-student-3
+subjects:
+  - kind: ServiceAccount
+    name: lab002-worker
+    namespace: cyberpro-staging
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: lab002-worker
