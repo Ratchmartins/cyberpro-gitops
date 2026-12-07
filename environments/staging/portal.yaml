@@ -48,6 +48,10 @@ spec:
             - secretRef:
                 name: portal-app
           env:
+            - name: PORTAL_LAB038_SESSIONS
+              value: "1"
+            - name: PORTAL_LAB038_STUDENT_IDS
+              value: "2,3"
             - name: PORTAL_DATABASE_URL
               valueFrom:
                 secretKeyRef:
