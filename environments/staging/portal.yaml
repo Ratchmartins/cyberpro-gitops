@@ -40,7 +40,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: portal
-          image: harbor.ctf.africa/pilot/lab-portal@sha256:af9a76fd0093c23b1e40f81ee2661257263a5538a59ed01f7d1eb7d1ab8f54e7
+          image: harbor.ctf.africa/pilot/lab-portal@sha256:2273f05fa08211dc0838aac5b29422b36de246a8f838c37d2ff76d0ce12304df
           ports:
             - name: http
               containerPort: 8080
@@ -51,6 +51,10 @@ spec:
             - name: PORTAL_LAB038_SESSIONS
               value: "1"
             - name: PORTAL_LAB038_STUDENT_IDS
+              value: "2,3"
+            - name: PORTAL_LAB002_SESSIONS
+              value: "1"
+            - name: PORTAL_LAB002_STUDENT_IDS
               value: "2,3"
             - name: PORTAL_DATABASE_URL
               valueFrom:

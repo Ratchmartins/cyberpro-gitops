@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: worker
-          image: harbor.ctf.africa/pilot/lab-portal@sha256:dc729a512060c913f161665e394c4ba0fa218dc922b75151f9a3ea35088b4fa3
+          image: harbor.ctf.africa/pilot/lab-portal@sha256:2273f05fa08211dc0838aac5b29422b36de246a8f838c37d2ff76d0ce12304df
           command: ["python", "-m", "lab002_worker"]
           env:
             - name: PORTAL_LAB002_STUDENT_IDS
