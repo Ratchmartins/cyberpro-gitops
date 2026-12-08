@@ -40,7 +40,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: portal
-          image: harbor.ctf.africa/pilot/lab-portal@sha256:2273f05fa08211dc0838aac5b29422b36de246a8f838c37d2ff76d0ce12304df
+          image: harbor.ctf.africa/pilot/lab-portal@sha256:e5dd7febb3db142a5501f4050f139153e0ce3f60e71a0de15670d8799163eb7e
           ports:
             - name: http
               containerPort: 8080
@@ -54,6 +54,20 @@ spec:
               value: "2,3"
             - name: PORTAL_LAB002_SESSIONS
               value: "1"
+            - name: PORTAL_LAB002_SHARED_RDP
+              value: "1"
+            - name: PORTAL_LAB002_RDP_SERVICE_IP
+              value: "10.107.204.192"
+            - name: PORTAL_LAB002_GUAC_JSON_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: lab002-guacamole-json-auth
+                  key: JSON_SECRET_KEY
+            - name: PORTAL_LAB002_RDP_CREDENTIAL_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: lab002-rdp-credentials
+                  key: PORTAL_LAB002_RDP_CREDENTIAL_KEY
             - name: PORTAL_LAB002_STUDENT_IDS
               value: "2,3"
             - name: PORTAL_DATABASE_URL
