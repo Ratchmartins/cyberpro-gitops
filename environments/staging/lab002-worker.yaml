@@ -3,6 +3,8 @@ kind: Deployment
 metadata:
   name: lab002-worker
   namespace: cyberpro-staging
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
 spec:
   replicas: 1
   strategy:
@@ -26,7 +28,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: worker
-          image: harbor.ctf.africa/pilot/lab-portal@sha256:2273f05fa08211dc0838aac5b29422b36de246a8f838c37d2ff76d0ce12304df
+          image: harbor.ctf.africa/pilot/lab-portal@sha256:e5dd7febb3db142a5501f4050f139153e0ce3f60e71a0de15670d8799163eb7e
           command: ["python", "-m", "lab002_worker"]
           env:
             - name: PORTAL_LAB002_STUDENT_IDS
