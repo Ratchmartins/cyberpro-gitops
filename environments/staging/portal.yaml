@@ -17,9 +17,12 @@ metadata:
   name: lab-portal
   namespace: cyberpro-staging
 spec:
-  replicas: 1
+  replicas: 2
   strategy:
-    type: Recreate
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   selector:
     matchLabels:
       app: lab-portal
@@ -97,14 +100,9 @@ spec:
               cpu: 500m
               memory: 256Mi
           volumeMounts:
-            - name: data
-              mountPath: /data
             - name: tmp
               mountPath: /tmp
       volumes:
-        - name: data
-          persistentVolumeClaim:
-            claimName: portal-data
         - name: tmp
           emptyDir:
             sizeLimit: 32Mi
